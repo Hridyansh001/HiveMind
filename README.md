@@ -1,7 +1,7 @@
-# SemEval-2026 Task 12: Abductive Event Reasoning (AER)
+# HiveMind
 ## Multi-Answer ALBERT Modeling, Error Calibration & Research Evaluation Web Application
 
-An interactive, production-grade web application and research dashboard for **SemEval-2026 Task 12: Abductive Event Reasoning (AER)**, built on top of the fine-tuned multi-answer **ALBERT** (`albert-base-v2`) pipeline developed in `file.ipynb`.
+An interactive, production-grade web application and research dashboard built on top of the fine-tuned multi-answer **ALBERT** (`albert-base-v2`) pipeline developed in `file.ipynb`.
 
 ---
 
