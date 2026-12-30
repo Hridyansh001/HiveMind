@@ -146,25 +146,25 @@ function renderVariationsCatalog() {
 
   list.forEach(preset => {
     const card = document.createElement('div');
-    card.className = 'bg-[#070a12] border border-[#1e293b] hover:border-teal-500/50 rounded-xl p-5 space-y-3 transition-all flex flex-col justify-between';
+    card.className = 'bg-slate-50 border border-slate-200 hover:border-blue-300 rounded-lg p-4 space-y-3 transition-colors flex flex-col justify-between';
 
     const goldenBadges = (preset.golden || 'A').split(',').map(g => {
-      return `<span class="px-2 py-0.5 rounded font-mono font-bold text-[10px] bg-teal-500/15 text-teal-300 border border-teal-500/30">Cause ${g.trim()}</span>`;
+      return `<span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px] bg-blue-50 text-blue-700 border border-blue-200">Cause ${g.trim()}</span>`;
     }).join(' ');
 
     card.innerHTML = `
       <div class="space-y-2">
         <div class="flex items-center justify-between">
-          <span class="text-[10px] uppercase font-bold text-teal-400 bg-teal-500/10 px-2 py-0.5 rounded border border-teal-500/20">${preset.domain || preset.category}</span>
-          <span class="text-[10px] font-mono text-slate-400">${preset.variation_type || preset.type}</span>
+          <span class="text-[10px] uppercase font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">${preset.domain || preset.category}</span>
+          <span class="text-[10px] font-mono text-slate-500">${preset.variation_type || preset.type}</span>
         </div>
-        <h4 class="text-sm font-bold text-white">${preset.title}</h4>
-        <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">${preset.event}</p>
+        <h4 class="text-sm font-semibold text-slate-900">${preset.title}</h4>
+        <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">${preset.event}</p>
       </div>
 
-      <div class="pt-3 border-t border-[#1e293b] flex items-center justify-between">
+      <div class="pt-3 border-t border-slate-200 flex items-center justify-between">
         <div class="flex items-center space-x-1">${goldenBadges}</div>
-        <button type="button" onclick="loadPresetIntoPlayground('${preset.id}'); switchTab('playground');" class="text-xs px-3 py-1.5 btn-aquamarine text-white flex items-center space-x-1">
+        <button type="button" onclick="loadPresetIntoPlayground('${preset.id}'); switchTab('playground');" class="text-xs px-3 py-1.5 btn-primary flex items-center space-x-1">
           <i data-lucide="play" class="w-3.5 h-3.5"></i>
           <span>Load in Lab</span>
         </button>
@@ -219,7 +219,7 @@ async function applyDynamicVariation(mode) {
 
   const btn = document.getElementById('btn-variation-menu');
   if (btn) {
-    btn.innerHTML = `<i data-lucide="loader" class="w-3.5 h-3.5 animate-spin text-teal-400"></i><span>Mutating...</span>`;
+    btn.innerHTML = `<i data-lucide="loader" class="w-3.5 h-3.5 animate-spin text-blue-600"></i><span>Mutating...</span>`;
     lucide.createIcons();
   }
 
@@ -257,7 +257,7 @@ async function applyDynamicVariation(mode) {
     alert('Variation error: ' + err.message);
   } finally {
     if (btn) {
-      btn.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5 text-teal-400"></i><span>Mutate</span><i data-lucide="chevron-down" class="w-3 h-3 ml-1"></i>`;
+      btn.innerHTML = `<i data-lucide="sliders" class="w-3.5 h-3.5 text-blue-600"></i><span>Mutate</span><i data-lucide="chevron-down" class="w-3 h-3"></i>`;
       lucide.createIcons();
     }
   }
@@ -303,23 +303,23 @@ function renderDocumentFields() {
 
   state.documents.forEach((doc, idx) => {
     const docDiv = document.createElement('div');
-    docDiv.className = 'bg-[#070a12] p-4 rounded-xl border border-[#1e293b] space-y-2';
+    docDiv.className = 'bg-slate-50 p-3.5 rounded-lg border border-slate-200 space-y-2';
     docDiv.innerHTML = `
       <div class="flex items-center justify-between text-xs">
-        <span class="font-semibold text-slate-400 flex items-center space-x-1.5">
-          <i data-lucide="file-text" class="w-3.5 h-3.5 text-teal-400"></i>
+        <span class="font-medium text-slate-600 flex items-center space-x-1.5">
+          <i data-lucide="file-text" class="w-3.5 h-3.5 text-blue-600"></i>
           <span>Document ${idx + 1}</span>
         </span>
         ${
           state.documents.length > 1
-            ? `<button type="button" onclick="removeDocumentField(${idx})" class="text-rose-400 hover:text-rose-300 text-[11px] flex items-center space-x-1">
+            ? `<button type="button" onclick="removeDocumentField(${idx})" class="text-orange-700 hover:text-orange-800 text-[11px] flex items-center space-x-1">
                  <i data-lucide="trash-2" class="w-3 h-3"></i>
                  <span>Remove</span>
                </button>`
             : ''
         }
       </div>
-      <textarea rows="2" oninput="updateDocumentText(${idx}, this.value)" class="w-full bg-transparent text-xs text-slate-200 focus:outline-none resize-y" placeholder="Context document snippet...">${doc}</textarea>
+      <textarea rows="2" oninput="updateDocumentText(${idx}, this.value)" class="w-full bg-transparent text-xs text-slate-800 focus:outline-none resize-y" placeholder="Context document snippet...">${doc}</textarea>
     `;
     container.appendChild(docDiv);
   });
@@ -363,7 +363,7 @@ function resetPlaygroundFields() {
 function resetPlaygroundResults() {
   const labelsContainer = document.getElementById('cause-labels-container');
   if (labelsContainer) {
-    labelsContainer.innerHTML = '<span class="text-sm text-slate-400 italic">Ready to reason. Click "Reason & Predict Causes".</span>';
+    labelsContainer.innerHTML = '<span class="text-xs text-slate-500 italic">Click "Reason &amp; Predict Causes" to evaluate.</span>';
   }
 
   ['A', 'B', 'C', 'D'].forEach(opt => {
@@ -377,10 +377,10 @@ function resetPlaygroundResults() {
     if (barEl) barEl.style.width = '0%';
     if (badgeEl) {
       badgeEl.textContent = 'Pending';
-      badgeEl.className = 'text-[10px] px-2 py-0.5 rounded-full bg-[#1e293b] text-slate-400 font-medium';
+      badgeEl.className = 'text-[10px] px-2 py-0.5 rounded-full bg-slate-200/70 text-slate-600 font-medium';
     }
     if (cardEl) {
-      cardEl.className = 'bg-[#070a12] border border-[#1e293b] rounded-xl p-3.5 space-y-2 transition-all';
+      cardEl.className = 'bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-2 transition-all';
     }
     if (evidEl) {
       evidEl.classList.add('hidden');
@@ -422,7 +422,7 @@ async function triggerReasoning() {
 
   if (statusIndicator) {
     statusIndicator.textContent = 'Evaluating ALBERT...';
-    statusIndicator.className = 'text-xs px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-400 font-medium border border-teal-500/30';
+    statusIndicator.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-medium border border-blue-200';
   }
 
   try {
@@ -445,12 +445,12 @@ async function triggerReasoning() {
   } finally {
     if (btn) {
       btn.disabled = false;
-      btn.innerHTML = `<i data-lucide="play" class="w-4 h-4 fill-current"></i><span>Reason & Predict Causes</span><span class="text-[10px] bg-black/25 px-2 py-0.5 rounded ml-2 font-mono">Ctrl + ↵</span>`;
+      btn.innerHTML = `<i data-lucide="play" class="w-4 h-4 fill-current"></i><span>Reason &amp; Predict Causes</span><span class="text-[10px] bg-white/20 px-1.5 py-0.5 rounded ml-1 font-mono">Ctrl+↵</span>`;
       lucide.createIcons();
     }
     if (statusIndicator) {
       statusIndicator.textContent = 'Complete';
-      statusIndicator.className = 'text-xs px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-400 font-bold border border-teal-500/30';
+      statusIndicator.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-semibold border border-blue-200';
     }
   }
 }
@@ -465,34 +465,30 @@ function displayInferenceResults(result) {
     if (result.predicted_labels && result.predicted_labels.length > 0) {
       const isMulti = result.predicted_labels.length > 1;
 
-      banner.className = `p-4 rounded-xl border text-center space-y-2 transition-all ${
-        isMulti
-          ? 'bg-teal-950/30 border-teal-500/40'
-          : 'bg-[#0d1322] border-teal-600/40'
-      }`;
+      banner.className = 'p-3.5 rounded-lg border text-center space-y-2 transition-all bg-blue-50/60 border-blue-200';
 
       const titleSpan = banner.querySelector('span');
       if (titleSpan) {
         titleSpan.innerHTML = isMulti
-          ? '<span class="text-teal-400 font-bold uppercase tracking-wider">✨ Multi-Answer Confluence Discovered (' + result.predicted_labels.length + ' Causes)</span>'
-          : '<span class="text-teal-300 font-bold uppercase tracking-wider">🎯 Single Cause Identified</span>';
+          ? '<span class="text-blue-700 font-semibold uppercase tracking-wider">Multi-Answer Confluence (' + result.predicted_labels.length + ' Causes)</span>'
+          : '<span class="text-blue-700 font-semibold uppercase tracking-wider">Single Cause Identified</span>';
       }
 
       result.predicted_labels.forEach(lbl => {
         const badge = document.createElement('div');
-        badge.className = 'px-3.5 py-1.5 rounded-xl font-bold text-sm shadow flex items-center space-x-1.5 btn-aquamarine text-white';
-        badge.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i><span>Option ${lbl}</span>`;
+        badge.className = 'px-3 py-1 rounded-md font-semibold text-xs flex items-center space-x-1.5 btn-primary';
+        badge.innerHTML = `<i data-lucide="check-circle" class="w-3.5 h-3.5"></i><span>Option ${lbl}</span>`;
         labelsContainer.appendChild(badge);
       });
 
       if (result.top_1_fallback_applied) {
         const fallbackNotice = document.createElement('div');
-        fallbackNotice.className = 'text-[11px] text-amber-400/90 italic pt-1';
-        fallbackNotice.textContent = 'All probabilities were below threshold; top-1 fallback was applied.';
+        fallbackNotice.className = 'text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded px-2 py-1 mt-1';
+        fallbackNotice.textContent = 'All probabilities were below threshold; top-1 fallback applied.';
         labelsContainer.appendChild(fallbackNotice);
       }
     } else {
-      labelsContainer.innerHTML = '<span class="text-sm text-slate-400">No causes met the threshold.</span>';
+      labelsContainer.innerHTML = '<span class="text-xs text-slate-500">No causes met the threshold.</span>';
     }
   }
 
@@ -513,23 +509,28 @@ function displayInferenceResults(result) {
     const evidEl = document.getElementById(`evidence-${opt}`);
 
     if (valEl) valEl.textContent = `${pPct}%`;
-    if (barEl) barEl.style.width = `${Math.min(100, Math.max(3, p * 100))}%`;
+    if (barEl) {
+      barEl.style.width = `${Math.min(100, Math.max(3, p * 100))}%`;
+      barEl.className = isSelected
+        ? 'bg-blue-600 h-full rounded-full progress-fill'
+        : 'bg-slate-400 h-full rounded-full progress-fill';
+    }
 
     if (badgeEl) {
       if (isSelected) {
-        badgeEl.textContent = `Identified Cause (P ≥ ${(threshold).toFixed(2)})`;
-        badgeEl.className = 'text-[10px] px-2 py-0.5 rounded-full bg-teal-500/15 text-teal-300 font-bold border border-teal-500/30';
+        badgeEl.textContent = `Identified (P ≥ ${(threshold).toFixed(2)})`;
+        badgeEl.className = 'text-[10px] px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-semibold border border-blue-200';
       } else {
         badgeEl.textContent = `Ruled Out (P < ${(threshold).toFixed(2)})`;
-        badgeEl.className = 'text-[10px] px-2 py-0.5 rounded-full bg-[#1e293b] text-slate-400 font-medium';
+        badgeEl.className = 'text-[10px] px-2 py-0.5 rounded-full bg-slate-200/70 text-slate-500 font-medium';
       }
     }
 
     if (cardEl) {
       if (isSelected) {
-        cardEl.className = `bg-[#0d1322] border rounded-xl p-3.5 space-y-2 transition-all option-card-${opt} border-teal-500/40`;
+        cardEl.className = `bg-white border rounded-lg p-3 space-y-2 transition-all option-card-${opt} border-blue-200`;
       } else {
-        cardEl.className = 'bg-[#070a12] border border-[#1e293b] rounded-xl p-3.5 space-y-2 transition-all opacity-80';
+        cardEl.className = 'bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-2 transition-all opacity-75';
       }
     }
 
@@ -538,11 +539,11 @@ function displayInferenceResults(result) {
       if (isSelected && evList.length > 0) {
         evidEl.classList.remove('hidden');
         evidEl.innerHTML = `
-          <div class="text-[10px] uppercase font-bold text-teal-400 mb-1 flex items-center space-x-1">
-            <i data-lucide="quote" class="w-3 h-3 text-teal-400"></i>
-            <span>Supporting Context Evidence (Doc ${evList[0].doc_idx}):</span>
+          <div class="text-[10px] uppercase font-semibold text-blue-700 mb-1 flex items-center space-x-1">
+            <i data-lucide="quote" class="w-3 h-3 text-blue-600"></i>
+            <span>Supporting Evidence (Doc ${evList[0].doc_idx}):</span>
           </div>
-          <p class="italic text-slate-300">"${evList[0].sentence}"</p>
+          <p class="italic text-slate-600">"${evList[0].sentence}"</p>
         `;
       } else {
         evidEl.classList.add('hidden');
@@ -585,49 +586,49 @@ function renderConfusionCards(perOption) {
   ['A', 'B', 'C', 'D'].forEach(opt => {
     const m = perOption[opt] || {};
     const card = document.createElement('div');
-    card.className = `bg-[#070a12] border border-[#1e293b] rounded-xl p-4 space-y-3 option-card-${opt}`;
+    card.className = 'bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-3';
     card.innerHTML = `
       <div class="flex items-center justify-between">
-        <span class="px-2 py-0.5 rounded text-xs font-bold badge-${opt}">Option ${opt}</span>
-        <span class="font-mono text-xs font-bold text-teal-400">F1: ${(m.f1_score * 100).toFixed(2)}%</span>
+        <span class="px-2 py-0.5 rounded text-xs font-semibold badge-${opt}">Option ${opt}</span>
+        <span class="font-mono text-xs font-semibold text-blue-700">F1: ${(m.f1_score * 100).toFixed(2)}%</span>
       </div>
 
       <!-- 2x2 Matrix Mini Grid -->
       <div class="grid grid-cols-2 gap-1.5 text-center font-mono text-[11px]">
-        <div class="bg-teal-950/40 border border-teal-500/20 p-2 rounded-lg">
-          <div class="text-[9px] text-slate-400 uppercase font-sans">True Pos (TP)</div>
-          <div class="font-bold text-teal-400 text-sm">${m.tp}</div>
+        <div class="bg-blue-50 border border-blue-200 p-2 rounded-md">
+          <div class="text-[9px] text-slate-500 uppercase font-sans">True Pos (TP)</div>
+          <div class="font-bold text-blue-700 text-sm">${m.tp}</div>
         </div>
-        <div class="bg-[#111827] border border-[#1e293b] p-2 rounded-lg">
-          <div class="text-[9px] text-slate-400 uppercase font-sans">False Pos (FP)</div>
-          <div class="font-bold text-rose-400 text-sm">${m.fp}</div>
+        <div class="bg-orange-50/70 border border-orange-200 p-2 rounded-md">
+          <div class="text-[9px] text-slate-500 uppercase font-sans">False Pos (FP)</div>
+          <div class="font-bold text-orange-700 text-sm">${m.fp}</div>
         </div>
-        <div class="bg-[#111827] border border-[#1e293b] p-2 rounded-lg">
-          <div class="text-[9px] text-slate-400 uppercase font-sans">False Neg (FN)</div>
-          <div class="font-bold text-amber-400 text-sm">${m.fn}</div>
+        <div class="bg-orange-50/70 border border-orange-200 p-2 rounded-md">
+          <div class="text-[9px] text-slate-500 uppercase font-sans">False Neg (FN)</div>
+          <div class="font-bold text-orange-700 text-sm">${m.fn}</div>
         </div>
-        <div class="bg-[#0b0f19] border border-[#1e293b] p-2 rounded-lg">
-          <div class="text-[9px] text-slate-400 uppercase font-sans">True Neg (TN)</div>
-          <div class="font-bold text-slate-300 text-sm">${m.tn}</div>
+        <div class="bg-white border border-slate-200 p-2 rounded-md">
+          <div class="text-[9px] text-slate-500 uppercase font-sans">True Neg (TN)</div>
+          <div class="font-bold text-slate-700 text-sm">${m.tn}</div>
         </div>
       </div>
 
-      <div class="space-y-1 text-[11px] text-slate-400 pt-1 border-t border-[#1e293b]">
+      <div class="space-y-1 text-[11px] text-slate-500 pt-1 border-t border-slate-200">
         <div class="flex justify-between">
           <span>Precision:</span>
-          <span class="font-mono text-slate-200">${(m.precision * 100).toFixed(2)}%</span>
+          <span class="font-mono text-slate-800 font-medium">${(m.precision * 100).toFixed(2)}%</span>
         </div>
         <div class="flex justify-between">
           <span>Recall:</span>
-          <span class="font-mono text-slate-200">${(m.recall * 100).toFixed(2)}%</span>
+          <span class="font-mono text-slate-800 font-medium">${(m.recall * 100).toFixed(2)}%</span>
         </div>
         <div class="flex justify-between">
           <span>Prob RMSE:</span>
-          <span class="font-mono text-slate-200">${m.rmse.toFixed(4)}</span>
+          <span class="font-mono text-orange-700 font-medium">${m.rmse.toFixed(4)}</span>
         </div>
         <div class="flex justify-between">
           <span>ROC-AUC:</span>
-          <span class="font-mono text-slate-200">${m.roc_auc.toFixed(4)}</span>
+          <span class="font-mono text-slate-800 font-medium">${m.roc_auc.toFixed(4)}</span>
         </div>
       </div>
     `;
@@ -642,23 +643,23 @@ function renderCalibrationTable(samples) {
 
   samples.forEach(s => {
     const tr = document.createElement('tr');
-    tr.className = 'hover:bg-[#111827] transition-colors';
+    tr.className = 'hover:bg-slate-50 transition-colors';
     tr.innerHTML = `
-      <td class="py-2.5 px-3 text-teal-400 font-bold">${s.id}</td>
-      <td class="py-2.5 px-3 text-slate-200 font-bold">${s.actual}</td>
-      <td class="py-2.5 px-3 text-teal-300 font-bold">${s.pred}</td>
+      <td class="py-2.5 px-3 text-blue-700 font-semibold">${s.id}</td>
+      <td class="py-2.5 px-3 text-slate-800 font-semibold">${s.actual}</td>
+      <td class="py-2.5 px-3 text-blue-700 font-semibold">${s.pred}</td>
       <td class="py-2.5 px-3">
-        <span class="px-2 py-0.5 rounded text-[10px] bg-teal-500/15 text-teal-300 border border-teal-500/30">
-          ✅ Exact
+        <span class="px-2 py-0.5 rounded text-[10px] bg-blue-50 text-blue-700 border border-blue-200 font-medium">
+          Exact
         </span>
       </td>
-      <td class="py-2.5 px-3 text-slate-400">${s.pa.toFixed(3)}</td>
-      <td class="py-2.5 px-3 text-slate-400">${s.pb.toFixed(3)}</td>
-      <td class="py-2.5 px-3 text-slate-400">${s.pc.toFixed(3)}</td>
-      <td class="py-2.5 px-3 text-slate-400">${s.pd.toFixed(3)}</td>
-      <td class="py-2.5 px-3 text-amber-400">${s.rmse.toFixed(4)}</td>
+      <td class="py-2.5 px-3 text-slate-600">${s.pa.toFixed(3)}</td>
+      <td class="py-2.5 px-3 text-slate-600">${s.pb.toFixed(3)}</td>
+      <td class="py-2.5 px-3 text-slate-600">${s.pc.toFixed(3)}</td>
+      <td class="py-2.5 px-3 text-slate-600">${s.pd.toFixed(3)}</td>
+      <td class="py-2.5 px-3 text-orange-700 font-medium">${s.rmse.toFixed(4)}</td>
       <td class="py-2.5 px-3">
-        <button onclick="inspectSample('${s.id}')" class="text-teal-400 hover:text-teal-300 text-[11px] underline">Inspect</button>
+        <button onclick="inspectSample('${s.id}')" class="text-blue-600 hover:text-blue-800 text-[11px] font-medium hover:underline">Inspect</button>
       </td>
     `;
     tbody.appendChild(tr);
@@ -669,7 +670,7 @@ function renderMetricsCharts() {
   if (!state.metricsData) return;
   const history = state.metricsData.epoch_history || [];
 
-  // Chart 1: Training Convergence (Classic Aquamarine)
+  // Chart 1: Training Convergence (Cool Blue & Muted Slate)
   const ctxConv = document.getElementById('chart-convergence')?.getContext('2d');
   if (ctxConv) {
     if (state.charts.convergence) state.charts.convergence.destroy();
@@ -682,8 +683,8 @@ function renderMetricsCharts() {
           {
             label: 'Exact Match Accuracy (%)',
             data: history.map(h => h.exact_match_acc),
-            borderColor: '#14b8a6',
-            backgroundColor: 'rgba(20, 184, 166, 0.1)',
+            borderColor: '#2563eb',
+            backgroundColor: 'rgba(37, 99, 235, 0.08)',
             yAxisID: 'yAcc',
             tension: 0.3,
             fill: true
@@ -691,7 +692,7 @@ function renderMetricsCharts() {
           {
             label: 'Train Loss',
             data: history.map(h => h.train_loss),
-            borderColor: '#38bdf8',
+            borderColor: '#64748b',
             backgroundColor: 'transparent',
             borderDash: [5, 5],
             yAxisID: 'yLoss',
@@ -703,30 +704,30 @@ function renderMetricsCharts() {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { labels: { color: '#94a3b8', font: { family: 'Inter', size: 11 } } }
+          legend: { labels: { color: '#475569', font: { family: 'Inter', size: 11 } } }
         },
         scales: {
-          x: { grid: { color: '#1e293b' }, ticks: { color: '#94a3b8' } },
+          x: { grid: { color: '#e2e8f0' }, ticks: { color: '#64748b' } },
           yAcc: {
             position: 'left',
             min: 60,
             max: 100,
-            grid: { color: '#1e293b' },
-            ticks: { color: '#14b8a6', callback: val => `${val}%` }
+            grid: { color: '#e2e8f0' },
+            ticks: { color: '#2563eb', callback: val => `${val}%` }
           },
           yLoss: {
             position: 'right',
             min: 0,
             max: 0.5,
             grid: { drawOnChartArea: false },
-            ticks: { color: '#38bdf8' }
+            ticks: { color: '#64748b' }
           }
         }
       }
     });
   }
 
-  // Chart 2: F1 & RMSE Progression (Classic Cyan & Amber)
+  // Chart 2: F1 & RMSE Progression (Cool Blue & Terracotta/Amber for Error)
   const ctxF1 = document.getElementById('chart-f1-rmse')?.getContext('2d');
   if (ctxF1) {
     if (state.charts.f1Rmse) state.charts.f1Rmse.destroy();
@@ -739,8 +740,8 @@ function renderMetricsCharts() {
           {
             label: 'Macro F1-Score',
             data: history.map(h => h.macro_f1),
-            borderColor: '#06b6d4',
-            backgroundColor: 'rgba(6, 182, 212, 0.1)',
+            borderColor: '#2563eb',
+            backgroundColor: 'rgba(37, 99, 235, 0.08)',
             yAxisID: 'yF1',
             tension: 0.3,
             fill: true
@@ -748,7 +749,7 @@ function renderMetricsCharts() {
           {
             label: 'Probability RMSE',
             data: history.map(h => h.prob_rmse),
-            borderColor: '#f59e0b',
+            borderColor: '#c2410c',
             borderDash: [4, 4],
             yAxisID: 'yRmse',
             tension: 0.3
@@ -759,23 +760,23 @@ function renderMetricsCharts() {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { labels: { color: '#94a3b8', font: { family: 'Inter', size: 11 } } }
+          legend: { labels: { color: '#475569', font: { family: 'Inter', size: 11 } } }
         },
         scales: {
-          x: { grid: { color: '#1e293b' }, ticks: { color: '#94a3b8' } },
+          x: { grid: { color: '#e2e8f0' }, ticks: { color: '#64748b' } },
           yF1: {
             position: 'left',
             min: 0.8,
             max: 1.0,
-            grid: { color: '#1e293b' },
-            ticks: { color: '#06b6d4' }
+            grid: { color: '#e2e8f0' },
+            ticks: { color: '#2563eb' }
           },
           yRmse: {
             position: 'right',
             min: 0,
             max: 0.35,
             grid: { drawOnChartArea: false },
-            ticks: { color: '#f59e0b' }
+            ticks: { color: '#c2410c' }
           }
         }
       }
@@ -794,11 +795,11 @@ function setDatasetSplit(splitName) {
   const btnDev = document.getElementById('split-dev');
 
   if (splitName === 'sample_data') {
-    btnSample.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 text-white shadow';
-    btnDev.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white';
+    btnSample.className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-blue-600 text-white shadow-sm';
+    btnDev.className = 'px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900';
   } else {
-    btnDev.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 text-white shadow';
-    btnSample.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white';
+    btnDev.className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-blue-600 text-white shadow-sm';
+    btnSample.className = 'px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900';
   }
 
   loadDatasetPage(1);
@@ -867,32 +868,28 @@ function renderDatasetTable(data) {
 
   data.samples.forEach(q => {
     const tr = document.createElement('tr');
-    tr.className = 'hover:bg-[#111827] transition-colors';
+    tr.className = 'hover:bg-slate-50 transition-colors';
 
     const goldenBadges = q.golden_answer.split(',').map(g => {
       const gClean = g.trim();
-      const col = gClean === 'A' ? 'bg-teal-500/15 text-teal-300 border-teal-500/30' :
-                  gClean === 'B' ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30' :
-                  gClean === 'C' ? 'bg-amber-500/15 text-amber-300 border-amber-500/30' :
-                  'bg-pink-500/15 text-pink-300 border-pink-500/30';
-      return `<span class="px-2 py-0.5 rounded font-mono font-bold text-[10px] border ${col}">${gClean}</span>`;
+      return `<span class="px-2 py-0.5 rounded font-mono font-semibold text-[10px] border bg-blue-50 text-blue-700 border-blue-200">${gClean}</span>`;
     }).join(' ');
 
     tr.innerHTML = `
-      <td class="py-3 px-4 font-mono text-teal-400 font-bold whitespace-nowrap">${q.id}</td>
-      <td class="py-3 px-4 font-mono text-slate-400 whitespace-nowrap">Topic ${q.topic_id || '-'}</td>
-      <td class="py-3 px-4 text-slate-200 max-w-md truncate" title="${q.target_event}">${q.target_event}</td>
+      <td class="py-3 px-4 font-mono text-blue-700 font-semibold whitespace-nowrap">${q.id}</td>
+      <td class="py-3 px-4 font-mono text-slate-500 whitespace-nowrap">Topic ${q.topic_id || '-'}</td>
+      <td class="py-3 px-4 text-slate-800 max-w-md truncate" title="${q.target_event}">${q.target_event}</td>
       <td class="py-3 px-4 whitespace-nowrap">${goldenBadges}</td>
       <td class="py-3 px-4 whitespace-nowrap">
-        <span class="px-2 py-0.5 rounded text-[10px] font-medium ${q.is_multi ? 'bg-teal-500/15 text-teal-300 border border-teal-500/30' : 'bg-[#1e293b] text-slate-400'}">
+        <span class="px-2 py-0.5 rounded text-[10px] font-medium ${q.is_multi ? 'bg-blue-50 text-blue-700 border border-blue-200' : 'bg-slate-100 text-slate-600 border border-slate-200'}">
           ${q.is_multi ? 'Multi-Answer' : 'Single'}
         </span>
       </td>
       <td class="py-3 px-4 text-right space-x-2 whitespace-nowrap">
-        <button onclick="inspectSample('${q.id}')" class="px-2.5 py-1 rounded bg-[#1e293b] hover:bg-[#334155] text-teal-400 text-xs transition-colors">
+        <button onclick="inspectSample('${q.id}')" class="px-2.5 py-1 rounded bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs transition-colors">
           Inspect
         </button>
-        <button onclick="loadSampleDirectlyToLab('${q.id}')" class="px-2.5 py-1 rounded btn-aquamarine text-white text-xs transition-colors">
+        <button onclick="loadSampleDirectlyToLab('${q.id}')" class="px-2.5 py-1 rounded btn-primary text-xs">
           Load in Lab
         </button>
       </td>
@@ -946,22 +943,22 @@ async function inspectSample(sampleId) {
 
       modalContent.innerHTML = `
         <div class="space-y-2">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-teal-400">Target Event:</span>
-          <div class="p-3 bg-[#070a12] rounded-xl border border-[#1e293b] text-slate-200 text-xs font-medium">
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Target Event</span>
+          <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-slate-800 text-xs font-medium">
             ${q.target_event}
           </div>
         </div>
 
         <div class="space-y-2">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Candidate Options:</span>
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Candidate Options</span>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             ${['A', 'B', 'C', 'D'].map(opt => {
               const isGold = golden.includes(opt);
               return `
-                <div class="p-3 rounded-xl border ${isGold ? 'bg-teal-950/30 border-teal-500/40 text-teal-200' : 'bg-[#070a12] border-[#1e293b] text-slate-300'}">
+                <div class="p-3 rounded-lg border ${isGold ? 'bg-blue-50/60 border-blue-200 text-slate-900' : 'bg-slate-50 border-slate-200 text-slate-700'}">
                   <div class="flex items-center justify-between mb-1">
-                    <span class="font-bold text-[10px] px-1.5 py-0.2 rounded bg-[#1e293b]">Option ${opt}</span>
-                    ${isGold ? '<span class="text-[10px] font-bold text-teal-400">✅ Golden Cause</span>' : ''}
+                    <span class="font-semibold text-[10px] px-1.5 py-0.5 rounded bg-white border border-slate-200">Option ${opt}</span>
+                    ${isGold ? '<span class="text-[10px] font-semibold text-blue-700">Golden Cause</span>' : ''}
                   </div>
                   <div>${q['option_' + opt] || '-'}</div>
                 </div>
@@ -971,15 +968,15 @@ async function inspectSample(sampleId) {
         </div>
 
         <div class="space-y-2">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Supporting Context Documents (${docs.length} docs):</span>
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Supporting Context Documents (${docs.length} docs)</span>
           <div class="max-h-48 overflow-y-auto space-y-2 pr-1">
             ${docs.map((doc, idx) => `
-              <div class="p-3 bg-[#070a12] rounded-xl border border-[#1e293b] space-y-1">
-                <div class="flex items-center justify-between text-[11px] font-semibold text-teal-400">
+              <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-blue-700">
                   <span>${doc.title || `Document ${idx+1}`}</span>
-                  <span class="text-slate-500 text-[10px]">${doc.source || ''}</span>
+                  <span class="text-slate-400 text-[10px] font-normal">${doc.source || ''}</span>
                 </div>
-                <p class="text-[11px] text-slate-400 leading-relaxed">${doc.content || doc.snippet || ''}</p>
+                <p class="text-[11px] text-slate-600 leading-relaxed">${doc.content || doc.snippet || ''}</p>
               </div>
             `).join('')}
           </div>
@@ -1071,16 +1068,16 @@ function renderDistributionCharts() {
         labels: ['Single-Answer (57.28%)', 'Multi-Answer (42.72%)'],
         datasets: [{
           data: [trainStats.single_answer_count, trainStats.multi_answer_count],
-          backgroundColor: ['#14b8a6', '#0f766e'],
+          backgroundColor: ['#94a3b8', '#2563eb'],
           borderWidth: 2,
-          borderColor: '#111827'
+          borderColor: '#ffffff'
         }]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { position: 'bottom', labels: { color: '#94a3b8', font: { family: 'Inter', size: 11 } } }
+          legend: { position: 'bottom', labels: { color: '#475569', font: { family: 'Inter', size: 11 } } }
         }
       }
     });
@@ -1103,7 +1100,7 @@ function renderDistributionCharts() {
             trainStats.option_percentages.C,
             trainStats.option_percentages.D
           ],
-          backgroundColor: ['#14b8a6', '#0d9488', '#0f766e', '#115e59'],
+          backgroundColor: ['#2563eb', '#3b82f6', '#60a5fa', '#93c5fd'],
           borderRadius: 6
         }]
       },
@@ -1112,12 +1109,12 @@ function renderDistributionCharts() {
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          x: { grid: { display: false }, ticks: { color: '#94a3b8' } },
+          x: { grid: { display: false }, ticks: { color: '#64748b' } },
           y: {
             min: 0,
             max: 50,
-            grid: { color: '#1e293b' },
-            ticks: { color: '#94a3b8', callback: val => `${val}%` }
+            grid: { color: '#e2e8f0' },
+            ticks: { color: '#64748b', callback: val => `${val}%` }
           }
         }
       }
@@ -1137,7 +1134,7 @@ function renderDistributionCharts() {
         datasets: [{
           label: 'Sample Count',
           data: topCombs.map(c => c.count),
-          backgroundColor: '#14b8a6',
+          backgroundColor: '#2563eb',
           borderRadius: 4
         }]
       },
@@ -1147,8 +1144,8 @@ function renderDistributionCharts() {
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          x: { grid: { color: '#1e293b' }, ticks: { color: '#94a3b8' } },
-          y: { grid: { display: false }, ticks: { color: '#94a3b8' } }
+          x: { grid: { color: '#e2e8f0' }, ticks: { color: '#64748b' } },
+          y: { grid: { display: false }, ticks: { color: '#64748b' } }
         }
       }
     });
@@ -1169,26 +1166,26 @@ async function loadRoadmap() {
     data.iterations.forEach((item, idx) => {
       const isBaseline = idx === 0;
       const card = document.createElement('div');
-      card.className = `p-5 rounded-xl border space-y-2 ${
+      card.className = `p-4 rounded-lg border space-y-2 ${
         isBaseline
-          ? 'bg-[#0d1322] border-teal-500/50 shadow-sm'
-          : 'bg-[#070a12] border-[#1e293b]'
+          ? 'bg-blue-50/50 border-blue-200'
+          : 'bg-slate-50 border-slate-200'
       }`;
 
       card.innerHTML = `
         <div class="flex items-center justify-between">
-          <span class="font-mono font-bold text-sm text-teal-400">${item.version}</span>
+          <span class="font-mono font-semibold text-sm text-blue-700">${item.version}</span>
           <span class="text-[10px] px-2 py-0.5 rounded-full ${
             isBaseline
-              ? 'bg-teal-500/15 text-teal-300 font-bold border border-teal-500/30'
-              : 'bg-[#1e293b] text-slate-400'
+              ? 'bg-blue-50 text-blue-700 font-semibold border border-blue-200'
+              : 'bg-slate-200/70 text-slate-600'
           }">${item.status}</span>
         </div>
-        <div class="font-semibold text-xs text-white">${item.name}</div>
-        <p class="text-xs text-slate-400 leading-relaxed">${item.description}</p>
-        <div class="text-[11px] pt-2 border-t border-[#1e293b] flex items-center justify-between">
-          <span class="text-slate-400">Macro F1:</span>
-          <span class="font-mono font-bold text-teal-400">${item.f1_score}</span>
+        <div class="font-semibold text-xs text-slate-900">${item.name}</div>
+        <p class="text-xs text-slate-600 leading-relaxed">${item.description}</p>
+        <div class="text-[11px] pt-2 border-t border-slate-200 flex items-center justify-between">
+          <span class="text-slate-500">Macro F1:</span>
+          <span class="font-mono font-semibold text-blue-700">${item.f1_score}</span>
         </div>
       `;
       container.appendChild(card);
@@ -1232,7 +1229,7 @@ async function sendApiRequest() {
     const payload = JSON.parse(reqBodyEl.value);
     if (statusEl) {
       statusEl.textContent = 'Sending...';
-      statusEl.className = 'text-xs font-mono text-teal-400';
+      statusEl.className = 'text-xs font-mono text-blue-600';
     }
 
     const t0 = performance.now();
@@ -1246,7 +1243,7 @@ async function sendApiRequest() {
     const data = await res.json();
     if (statusEl) {
       statusEl.textContent = `${res.status} ${res.statusText} (${Math.round(t1 - t0)}ms)`;
-      statusEl.className = res.ok ? 'text-xs font-mono text-teal-400 font-bold' : 'text-xs font-mono text-rose-400 font-bold';
+      statusEl.className = res.ok ? 'text-xs font-mono text-blue-700 font-semibold' : 'text-xs font-mono text-orange-700 font-semibold';
     }
 
     if (resBodyEl) {
@@ -1256,7 +1253,7 @@ async function sendApiRequest() {
     if (resBodyEl) resBodyEl.textContent = 'JSON Parse or Network Error: ' + err.message;
     if (statusEl) {
       statusEl.textContent = 'Error';
-      statusEl.className = 'text-xs font-mono text-rose-400 font-bold';
+      statusEl.className = 'text-xs font-mono text-orange-700 font-semibold';
     }
   }
 }
